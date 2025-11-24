@@ -30,3 +30,6 @@ pnpm-debug.log*
 # database
 data/*.db
 data/*.db-*
+-e 
+# lost+found (system folders)
+lost+found/
