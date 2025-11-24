@@ -1,0 +1,13 @@
+node_modules
+.npm
+dist
+.astro
+.env
+.git
+.gitignore
+*.md
+data/*.db
+data/*.db-*
+lost+found
+README.md
+DEPLOYMENT.md
