@@ -1,0 +1,18 @@
+---
+import MainLayout from '../layouts/main.astro';
+import { App } from '../components/App';
+import { initDatabase } from '../lib/db';
+
+// Initialize database
+if (typeof process !== 'undefined') {
+  try {
+    initDatabase();
+  } catch (error) {
+    console.error('Failed to initialize database:', error);
+  }
+}
+---
+
+<MainLayout>
+  <App client:only="react" />
+</MainLayout>
