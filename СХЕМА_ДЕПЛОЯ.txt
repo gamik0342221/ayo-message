@@ -1,0 +1,357 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                   🚀 aYo Message - Схема деплоя на Vercel                    ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          📦 ПОДГОТОВКА ПРОЕКТА                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌────────────┐
+    │   GitHub   │
+    │ Repository │
+    └─────┬──────┘
+          │
+          │  git push
+          │
+          ▼
+    ┌────────────┐
+    │   Vercel   │ ◄────────── Автоматический деплой при каждом push
+    │  Platform  │
+    └─────┬──────┘
+          │
+          │ Deploy
+          │
+          ▼
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          🏗️ ПРОЦЕСС ДЕПЛОЯ                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    1. Build Stage
+       ├── npm install          (Установка зависимостей)
+       ├── astro build          (Сборка проекта)
+       ├── TypeScript compile   (Компиляция TS)
+       └── Asset optimization   (Оптимизация файлов)
+           │
+           │
+           ▼
+    2. Database Connection
+       ├── Detect Vercel Postgres
+       ├── Load environment variables
+       └── Initialize tables
+           │
+           │
+           ▼
+    3. Deploy to Edge Network
+       ├── Upload serverless functions
+       ├── Deploy static assets to CDN
+       └── Configure routing
+           │
+           │
+           ▼
+    4. Health Check
+       ├── Test endpoints
+       ├── Verify database connection
+       └── Run smoke tests
+           │
+           │
+           ▼
+    ✅ Production Ready!
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          🌐 АРХИТЕКТУРА ПРИЛОЖЕНИЯ                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                    ┌─────────────────────────────┐
+                    │         Browser             │
+                    │   (React Components)        │
+                    └──────────────┬──────────────┘
+                                   │
+                                   │ HTTPS
+                                   │
+                    ┌──────────────▼──────────────┐
+                    │      Vercel Edge Network    │
+                    │         (Global CDN)        │
+                    └──────────────┬──────────────┘
+                                   │
+                    ┌──────────────┴──────────────┐
+                    │                             │
+         ┌──────────▼─────────┐       ┌──────────▼──────────┐
+         │  Serverless Funcs  │       │   Static Assets     │
+         │   (Astro SSR)      │       │  (CSS, JS, Images)  │
+         └──────────┬─────────┘       └─────────────────────┘
+                    │
+         ┌──────────┴─────────┐
+         │                    │
+┌────────▼────────┐  ┌────────▼────────┐
+│ Vercel Postgres │  │  Telegram API   │
+│   (Database)    │  │   (External)    │
+└─────────────────┘  └─────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      💾 СТРУКТУРА БАЗЫ ДАННЫХ                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌────────────────┐
+    │     users      │
+    ├────────────────┤
+    │ id (PK)        │
+    │ username       │◄──────┐
+    │ password       │       │
+    │ is_admin       │       │
+    │ subscription   │       │
+    └────────┬───────┘       │
+             │               │
+             │               │
+    ┌────────▼──────────┐    │
+    │ telegram_accounts │    │
+    ├───────────────────┤    │
+    │ id (PK)           │    │
+    │ user_id (FK)      │────┘
+    │ phone_number      │
+    │ session_string    │
+    │ api_id            │
+    │ api_hash          │
+    └────────┬──────────┘
+             │
+             │
+    ┌────────▼─────────┐
+    │      chats       │
+    ├──────────────────┤
+    │ id (PK)          │◄──────┐
+    │ user_id (FK)     │       │
+    │ account_id (FK)  │       │
+    │ chat_id          │       │
+    │ chat_title       │       │
+    └──────────────────┘       │
+                               │
+    ┌──────────────────┐       │
+    │    campaigns     │       │
+    ├──────────────────┤       │
+    │ id (PK)          │       │
+    │ user_id (FK)     │       │
+    │ name             │       │
+    │ message_text     │       │
+    │ interval_minutes │       │
+    └────────┬─────────┘       │
+             │                 │
+             │                 │
+    ┌────────▼─────────┐       │
+    │  campaign_chats  │       │
+    ├──────────────────┤       │
+    │ campaign_id (FK) │       │
+    │ chat_id (FK)     │───────┘
+    └──────────────────┘
+             │
+             │
+    ┌────────▼─────────┐
+    │    messages      │
+    ├──────────────────┤
+    │ id (PK)          │
+    │ campaign_id (FK) │
+    │ chat_id (FK)     │
+    │ status           │
+    │ sent_at          │
+    │ next_send_at     │
+    └──────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        🔄 ПОТОК ДАННЫХ                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    User Action
+        │
+        ▼
+    React Component (Client)
+        │
+        │ fetch()
+        │
+        ▼
+    Astro API Route (Server)
+        │
+        ├──► Authentication (JWT)
+        │
+        ├──► Database Query (Postgres)
+        │
+        ├──► Telegram API Call
+        │
+        └──► Response
+            │
+            ▼
+        React Component
+            │
+            ▼
+        UI Update
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     🔐 БЕЗОПАСНОСТЬ                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    1. Authentication Flow:
+       ┌──────┐
+       │ User │
+       └───┬──┘
+           │
+           │ Login (username + password)
+           │
+           ▼
+       ┌────────────┐
+       │   bcrypt   │ ◄── Hash password
+       └──────┬─────┘
+              │
+              │ Verify hash
+              │
+              ▼
+       ┌────────────┐
+       │    JWT     │ ◄── Generate token
+       └──────┬─────┘
+              │
+              │ Set cookie
+              │
+              ▼
+       ┌────────────┐
+       │  Protected │
+       │   Routes   │
+       └────────────┘
+
+    2. Environment Variables:
+       ┌─────────────────┐
+       │  Vercel Secrets │
+       └────────┬────────┘
+                │
+                ├──► JWT_SECRET
+                ├──► ADMIN_PASSWORD
+                ├──► TELEGRAM_BOT_TOKEN
+                ├──► TELEGRAM_API_ID
+                └──► TELEGRAM_API_HASH
+
+    3. Database Security:
+       ┌─────────────┐
+       │  Postgres   │
+       └──────┬──────┘
+              │
+              ├──► SSL Connection
+              ├──► Row Level Security
+              ├──► Prepared Statements
+              └──► Input Validation
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   ⚡ ПРОИЗВОДИТЕЛЬНОСТЬ                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    1. Edge Functions:
+       ┌─────────────────────┐
+       │   Global Regions    │
+       ├─────────────────────┤
+       │ 🌍 San Francisco    │
+       │ 🌍 Washington DC    │
+       │ 🌍 London           │
+       │ 🌍 Frankfurt        │
+       │ 🌍 Tokyo            │
+       │ 🌍 Singapore        │
+       │ 🌍 Sydney           │
+       └─────────────────────┘
+              │
+              │ Auto-routing to nearest region
+              │
+              ▼
+       Low latency for users worldwide
+
+    2. Caching Strategy:
+       ┌─────────────┐
+       │   Browser   │
+       └──────┬──────┘
+              │
+              │ Cache-Control headers
+              │
+              ▼
+       ┌─────────────┐
+       │  Vercel CDN │
+       └──────┬──────┘
+              │
+              │ Static assets cached
+              │
+              ▼
+       Fast page loads
+
+    3. Database Optimization:
+       ┌─────────────┐
+       │  Postgres   │
+       └──────┬──────┘
+              │
+              ├──► Indexes on foreign keys
+              ├──► Connection pooling
+              └──► Query optimization
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   📊 МОНИТОРИНГ                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────┐
+    │ Vercel Dashboard│
+    └────────┬────────┘
+             │
+             ├──► Deployments
+             │    ├── Build logs
+             │    ├── Function logs
+             │    └── Error tracking
+             │
+             ├──► Analytics
+             │    ├── Page views
+             │    ├── Unique visitors
+             │    └── Top pages
+             │
+             ├──► Speed Insights
+             │    ├── Core Web Vitals
+             │    ├── Page load time
+             │    └── Performance score
+             │
+             └──► Integrations
+                  ├── GitHub
+                  ├── Slack (optional)
+                  └── Sentry (optional)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   🎯 ИТОГОВАЯ СХЕМА                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    Developer
+        │
+        │ git push
+        │
+        ▼
+    ┌────────────┐
+    │   GitHub   │
+    └─────┬──────┘
+          │
+          │ Webhook
+          │
+          ▼
+    ┌────────────┐       ┌──────────────┐
+    │   Vercel   │◄─────►│   Postgres   │
+    │  Platform  │       │   Database   │
+    └─────┬──────┘       └──────────────┘
+          │
+          │ Deploy
+          │
+          ▼
+    ┌──────────────────────────────┐
+    │     Global Edge Network      │
+    │  (Multiple Regions)          │
+    └───────────┬──────────────────┘
+                │
+                │
+      ┌─────────┼─────────┐
+      │         │         │
+      ▼         ▼         ▼
+   [User 1] [User 2] [User N]
+   
+   🌍 Fast access from anywhere in the world!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                      🚀 ГОТОВО К ЗАПУСКУ НА VERCEL! 
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,18 +1,20 @@
 {
-  "name": "astro",
+  "name": "ayo-message",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "scripts": {
     "predev": "npx kill-port 3000 || true",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro build && wrangler dev",
+    "preview": "astro preview",
+    "deploy:vercel": "vercel --prod",
+    "deploy:cloudflare": "npm run build && wrangler deploy",
     "astro": "astro",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "12.6.7",
     "@astrojs/react": "4.3.0",
+    "@astrojs/vercel": "^8.1.5",
     "@grammyjs/conversations": "2.1.1",
     "@grammyjs/runner": "2.0.3",
     "@hookform/resolvers": "5.2.1",
@@ -45,6 +47,7 @@
     "@tailwindcss/vite": "4.1.11",
     "@types/react": "19.1.9",
     "@types/react-dom": "19.1.7",
+    "@vercel/postgres": "^0.10.0",
     "astro": "5.13.5",
     "bcryptjs": "3.0.3",
     "better-sqlite3": "12.4.6",
@@ -77,6 +80,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.4",
+    "@astrojs/cloudflare": "12.6.7",
     "@cloudflare/workers-types": "4.20250726.0",
     "@types/bcryptjs": "2.4.6",
     "@types/better-sqlite3": "7.6.13",

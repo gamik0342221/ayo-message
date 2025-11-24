@@ -1,286 +1,293 @@
-# 🚀 aYo Message - Telegram Mass Messaging Platform
+# 🚀 aYo Message - Telegram Messaging Platform
 
-Современная платформа для автоматической рассылки сообщений в Telegram с мини-приложением и ботом.
+Мощная платформа для автоматизации массовой рассылки сообщений в Telegram с поддержкой множественных аккаунтов, кампаний и подписок.
 
 ## ✨ Основные возможности
 
-### 📱 Веб-платформа
-- ✅ Регистрация и авторизация пользователей
-- ✅ Управление Telegram аккаунтами через MTProto
-- ✅ Авторизация аккаунтов через код в Telegram
-- ✅ Импорт диалогов напрямую из Telegram
-- ✅ Управление чатами для рассылки
-- ✅ Создание кампаний рассылки с гибкими настройками
-- ✅ Статистика отправленных сообщений
-- ✅ Поддержка медиа-файлов (фото, видео, документы)
-- ✅ Форматирование текста (жирный, курсив, код и т.д.)
+- 👥 **Множественные Telegram аккаунты** - подключайте несколько аккаунтов для рассылки
+- 💬 **Управление чатами** - сохраняйте и выбирайте чаты для кампаний
+- 📅 **Умные кампании** - настраивайте расписание от 15 минут до 15 дней
+- 📎 **Медиа файлы** - прикрепляйте изображения, видео и документы
+- ⭐ **Premium эмодзи** - используйте специальные эмодзи (для Premium)
+- ✍️ **Форматирование текста** - поддержка Markdown и HTML
+- 💳 **Подписки** - Basic и Premium тарифы с автоматической оплатой
+- 🎨 **Современный UI** - красивый и отзывчивый интерфейс
+- 🔐 **Безопасность** - JWT аутентификация, шифрование данных
+- 👨‍💼 **Админ панель** - управление пользователями и подписками
 
-### 💎 Система подписок
+## 📦 Технологии
 
-**Basic подписка:**
-- 200 чатов
-- 3 аккаунта
-- Интервал: 1 сообщение каждые 15 минут
-- Лимит: 100 сообщений в день
-- Подпись к сообщениям
+- **Frontend:** React 19, Astro 5, TailwindCSS 4, shadcn/ui
+- **Backend:** Node.js, Astro API Routes
+- **Database:** PostgreSQL (Vercel) / D1 (Cloudflare) / SQLite (Railway)
+- **Telegram API:** MTProto (telegram), Grammy
+- **Authentication:** JWT, bcrypt
+- **Deployment:** Vercel / Cloudflare Workers / Railway
 
-**Premium подписка:**
-- ♾️ Неограниченное количество чатов
-- ♾️ Неограниченное количество аккаунтов
-- ⚡ Интервал: 1 сообщение каждые 10 секунд
-- ♾️ Неограниченное количество сообщений
-- 🚫 Без подписи
+## 🚀 Быстрый старт
 
-### 💳 Оплата
-- Банковские карты (RU/UA)
-- CryptoBot (автоматическая оплата)
+### Предварительные требования
 
-## 🛠️ Технологии
+- Node.js 20+
+- npm или yarn
+- Аккаунт на одной из платформ:
+  - [Vercel](https://vercel.com) (рекомендуется)
+  - [Cloudflare](https://cloudflare.com)
+  - [Railway](https://railway.app)
 
-- **Frontend**: Astro + React + TypeScript + TailwindCSS
-- **Backend**: Astro API Routes
-- **Database**: SQLite
-- **Telegram API**: telegram (MTProto)
-- **Deployment**: Cloudflare Workers (Railway ready)
-
-## 📦 Установка
-
-### 1. Клонируйте репозиторий
+### Локальная разработка
 
 ```bash
-git clone <repository-url>
+# Клонируйте репозиторий
+git clone https://github.com/yourusername/ayo-message.git
 cd ayo-message
-```
 
-### 2. Установите зависимости
-
-```bash
+# Установите зависимости
 npm install
-```
 
-### 3. Настройте переменные окружения
+# Создайте файл .env
+cat > .env << 'EOF'
+JWT_SECRET=your-super-secret-jwt-key-change-this
+ADMIN_PASSWORD=your-admin-password
+TELEGRAM_BOT_TOKEN=your-bot-token
+TELEGRAM_API_ID=your-api-id
+TELEGRAM_API_HASH=your-api-hash
+EOF
 
-Создайте файл `.env`:
-
-```env
-# JWT Secret для авторизации
-JWT_SECRET=your_super_secret_jwt_key_here_change_this
-
-# Telegram Bot Token (опционально, для будущих функций бота)
-TELEGRAM_BOT_TOKEN=your_bot_token_here
-
-# CryptoBot API Token (для автоматических платежей)
-CRYPTOBOT_API_TOKEN=your_cryptobot_api_token
-
-# Admin пароль
-ADMIN_PASSWORD=your_admin_password
-
-# Запуск campaign worker (для development)
-START_WORKER=true
-```
-
-### 4. Инициализация базы данных
-
-База данных SQLite создается автоматически при первом запуске в папке `data/database.db`.
-
-## 🚀 Запуск
-
-### Development
-
-```bash
+# Запустите dev сервер
 npm run dev
 ```
 
-Приложение будет доступно по адресу `http://localhost:4321`
+Откройте http://localhost:3000
 
-### Production Build
+### Первый вход
 
-```bash
-npm run build
-npm run preview
-```
+**По умолчанию:**
+- Логин: `helper001`
+- Пароль: `de_Dust2`
 
-## 📁 Структура проекта
-
-```
-ayo-message/
-├── src/
-│   ├── components/          # React компоненты
-│   │   ├── tabs/           # Вкладки приложения
-│   │   ├── ui/             # UI компоненты (shadcn)
-│   │   ├── AdminPanel.tsx  # Админ панель
-│   │   ├── App.tsx         # Главное приложение
-│   │   ├── Dashboard.tsx   # Дашборд пользователя
-│   │   └── ...
-│   ├── lib/                # Библиотеки и утилиты
-│   │   ├── auth.ts         # Авторизация
-│   │   ├── db.ts           # База данных
-│   │   ├── telegram-service.ts  # Telegram MTProto клиент
-│   │   ├── campaign-worker.ts   # Воркер для рассылок
-│   │   └── base-url.ts     # Базовый URL
-│   ├── pages/              # Страницы Astro
-│   │   ├── api/            # API эндпоинты
-│   │   │   ├── auth/       # Авторизация
-│   │   │   ├── accounts/   # Telegram аккаунты
-│   │   │   ├── chats/      # Чаты
-│   │   │   ├── campaigns/  # Кампании
-│   │   │   ├── payments/   # Платежи
-│   │   │   └── admin/      # Админ функции
-│   │   └── index.astro     # Главная страница
-│   └── middleware.ts       # Middleware (инициализация DB)
-├── data/                   # Данные (SQLite DB)
-├── public/                 # Статические файлы
-└── ...
-```
-
-## 🔐 Безопасность
-
-⚠️ **ВАЖНО**: Перед деплоем в production:
-
-1. **Измените JWT_SECRET** в переменных окружения
-2. **Измените ADMIN_PASSWORD**
-3. **Получите реальные токены** для Telegram Bot и CryptoBot
-4. Никогда не коммитьте `.env` файл в репозиторий
-5. Используйте HTTPS в production
-
-## 📱 Как использовать
-
-### Для пользователей:
-
-1. **Регистрация/Вход**
-   - Создайте аккаунт или войдите
-
-2. **Добавление Telegram аккаунта**
-   - Перейдите во вкладку "Аккаунты"
-   - Нажмите "Добавить аккаунт"
-   - Получите API ID и API Hash на https://my.telegram.org/apps
-   - Введите данные и авторизуйте аккаунт через код в Telegram
-
-3. **Импорт чатов**
-   - Перейдите во вкладку "Чаты"
-   - Нажмите "Импорт из Telegram"
-   - Выберите аккаунт и загрузите список диалогов
-   - Выберите чаты для рассылки
-
-4. **Создание кампании**
-   - Перейдите во вкладку "Кампании"
-   - Нажмите "Создать кампанию"
-   - Выберите аккаунт и чаты
-   - Настройте сообщение и интервал
-   - Запустите кампанию
-
-5. **Мониторинг**
-   - Просматривайте статистику на вкладке "История сообщений"
-   - Проверяйте статус кампаний
-
-### Для администраторов:
-
-1. **Вход в админ панель**
-   - Нажмите на иконку профиля
-   - Выберите "Админ панель"
-   - Введите пароль администратора
-
-2. **Управление пользователями**
-   - Просматривайте список пользователей
-   - Изменяйте подписки
-   - Удаляйте пользователей
-
-3. **Управление платежами**
-   - Просматривайте историю транзакций
-   - Подтверждайте платежи
-
-## 🔧 API Endpoints
-
-### Авторизация
-- `POST /api/auth/register` - Регистрация
-- `POST /api/auth/login` - Вход
-- `GET /api/auth/me` - Текущий пользователь
-
-### Аккаунты
-- `GET /api/accounts` - Список аккаунтов
-- `POST /api/accounts` - Добавить аккаунт
-- `DELETE /api/accounts/:id` - Удалить аккаунт
-- `POST /api/accounts/authorize` - Авторизация через Telegram
-- `GET /api/accounts/dialogs` - Получить список диалогов
-
-### Чаты
-- `GET /api/chats` - Список чатов
-- `POST /api/chats` - Добавить чат
-- `DELETE /api/chats/:id` - Удалить чат
-
-### Кампании
-- `GET /api/campaigns` - Список кампаний
-- `POST /api/campaigns` - Создать кампанию
-- `PATCH /api/campaigns/:id` - Изменить статус
-- `DELETE /api/campaigns/:id` - Удалить кампанию
-
-### Сообщения
-- `GET /api/messages` - История сообщений
-
-### Платежи
-- `POST /api/payments/create` - Создать платеж
-- `POST /api/payments/webhook` - Webhook от CryptoBot
-- `POST /api/payments/manual` - Ручное подтверждение (админ)
-
-### Админ
-- `POST /api/admin/login` - Вход админа
-- `GET /api/admin/users` - Список пользователей
-- `PATCH /api/admin/users/:id/subscription` - Изменить подписку
-- `DELETE /api/admin/users/:id` - Удалить пользователя
-- `GET /api/admin/payments` - История платежей
+⚠️ **Важно:** Смените пароль после первого входа!
 
 ## 🌐 Деплой
 
-### Railway
+### Выбор платформы
 
-1. Создайте новый проект на Railway
-2. Подключите GitHub репозиторий
-3. Добавьте переменные окружения
-4. Railway автоматически задеплоит приложение
+| Платформа | Простота | Скорость | Цена | Рекомендация |
+|-----------|----------|----------|------|--------------|
+| **Vercel** ⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | Free - $20/мес | **Лучший выбор для старта** |
+| **Cloudflare** | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | Free - $5/мес | Для высокой нагрузки |
+| **Railway** | ⭐⭐⭐⭐ | ⭐⭐⭐ | От $5/мес | Для сложного backend |
 
-### Cloudflare Workers
-
-Проект уже настроен для Cloudflare Workers:
+### Быстрый деплой на Vercel (5 минут) ⭐
 
 ```bash
-npm run build
-# Deploy через Cloudflare dashboard или Wrangler CLI
+# 1. Установите Vercel CLI
+npm install -g vercel
+
+# 2. Войдите в Vercel
+vercel login
+
+# 3. Деплой
+vercel
 ```
 
-## 📝 TODO / Будущие улучшения
+Подробнее: [VERCEL_БЫСТРЫЙ_СТАРТ.md](./VERCEL_БЫСТРЫЙ_СТАРТ.md)
 
-- [ ] Mini Telegram App интеграция
-- [ ] Telegram Bot команды
-- [ ] Продвинутая аналитика
-- [ ] Экспорт статистики
-- [ ] Шаблоны сообщений
-- [ ] A/B тестирование рассылок
-- [ ] Webhook для событий
-- [ ] Multi-язычность
-- [ ] Dark/Light темы
+### Полные инструкции
 
-## 🐛 Известные проблемы
+- 📘 [Деплой на Vercel](./VERCEL_DEPLOY.md) - Подробная инструкция
+- 📗 [Деплой на Cloudflare](./CLOUDFLARE_DEPLOY.md) - Для Edge computing
+- 📙 [Деплой на Railway](./RAILWAY_DEPLOY.md) - Для full-stack
+- 📊 [Сравнение платформ](./ПЛАТФОРМЫ_ДЕПЛОЯ.md) - Помощь в выборе
 
-- Telegram MTProto требует правильных API credentials
-- CryptoBot webhook требует HTTPS URL
-- Campaign worker требует постоянного запуска процесса
+## 📖 Документация
 
-## 📄 Лицензия
+### Быстрые старты
+- [⚡ Vercel быстрый старт](./VERCEL_БЫСТРЫЙ_СТАРТ.md)
+- [⚡ Cloudflare быстрый старт](./CLOUDFLARE_QUICK_START.md)
+- [⚡ Railway быстрый старт](./RAILWAY_QUICK_START.md)
 
-MIT License
+### Чеклисты
+- [✅ Vercel чеклист](./VERCEL_CHECKLIST.md)
+- [✅ Cloudflare чеклист](./CLOUDFLARE_CHECKLIST.md)
+- [✅ GitHub чеклист](./GITHUB_CHECKLIST.txt)
 
-## 👥 Контакты
+### Дополнительно
+- [📋 Структура проекта](./PROJECT_STRUCTURE.md)
+- [🔄 API миграция](./API_MIGRATION_GUIDE.md)
+- [📝 Финальный отчет](./ИТОГОВЫЙ_ОТЧЕТ.md)
 
-- Telegram: @aYoProject
-- Email: support@ayo-message.com
+## 🔧 Конфигурация
+
+### Переменные окружения
+
+```bash
+# JWT Secret (сгенерируйте длинную случайную строку)
+JWT_SECRET=your-super-secret-jwt-key-change-this
+
+# Пароль администратора
+ADMIN_PASSWORD=your-admin-password
+
+# Telegram Bot Token (от @BotFather)
+TELEGRAM_BOT_TOKEN=123456789:ABCdefGHIjklMNOpqrsTUVwxyz
+
+# Telegram API (от https://my.telegram.org)
+TELEGRAM_API_ID=12345678
+TELEGRAM_API_HASH=abcdef1234567890abcdef1234567890
+
+# База данных (автоматически на Vercel/Cloudflare)
+POSTGRES_URL=postgresql://... # Vercel
+DATABASE_URL=... # Railway
+```
+
+### Генерация JWT Secret
+
+```bash
+# Безопасный способ
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```
+
+## 💳 Тарифы
+
+### Basic
+- 200 чатов
+- 3 аккаунта
+- 1 сообщение каждые 15 минут
+- 100 сообщений в день
+- Подпись в сообщениях
+
+**Цена:**
+- 1 месяц: $10
+- 3 месяца: $25
+- 6 месяцев: $45
+- 12 месяцев: $80
+
+### Premium ⭐
+- Неограниченные чаты
+- Неограниченные аккаунты
+- 1 сообщение каждые 10 секунд
+- Неограниченные сообщения
+- Без подписи
+- Premium эмодзи
+
+**Цена:**
+- 1 месяц: $30
+- 3 месяца: $80
+- 6 месяцев: $150
+- 12 месяцев: $280
+
+## 🛡️ Безопасность
+
+### Рекомендации
+- ✅ Используйте сложный `JWT_SECRET` (минимум 32 символа)
+- ✅ Смените `ADMIN_PASSWORD` после деплоя
+- ✅ Не коммитьте файл `.env` в Git
+- ✅ Регулярно обновляйте зависимости
+- ✅ Включите 2FA для платформы деплоя
+- ✅ Мониторьте логи на подозрительную активность
+
+### Генерация безопасных ключей
+
+```bash
+# JWT Secret
+openssl rand -base64 64
+
+# или через Node.js
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```
+
+## 🔍 Мониторинг
+
+### Просмотр логов
+
+**Vercel:**
+```bash
+vercel logs --follow
+```
+
+**Cloudflare:**
+```bash
+wrangler tail
+```
+
+**Railway:**
+```bash
+railway logs
+```
+
+## 🐛 Устранение проблем
+
+### База данных не работает
+**Vercel:** Убедитесь, что Postgres подключена в разделе Storage
+
+**Cloudflare:** Проверьте, что D1 база создана: `wrangler d1 list`
+
+**Railway:** Проверьте переменную `DATABASE_URL`
+
+### Ошибки авторизации
+Проверьте, что `JWT_SECRET` установлен правильно:
+```bash
+# Vercel
+vercel env ls | grep JWT_SECRET
+
+# Cloudflare
+wrangler secret list
+
+# Railway
+railway variables
+```
+
+### Telegram не подключается
+- Проверьте `TELEGRAM_API_ID` и `TELEGRAM_API_HASH` на https://my.telegram.org
+- Убедитесь, что номер телефона правильный
+- Проверьте код подтверждения
+
+## 📈 Производительность
+
+### Оптимизации
+- ✅ Используется Astro для SSR
+- ✅ React компоненты изолированы
+- ✅ TailwindCSS 4 для минимального CSS
+- ✅ Lazy loading для компонентов
+- ✅ Оптимизация изображений
+
+### Рекомендуемые настройки
+- Включите кэширование на уровне CDN
+- Используйте production build для деплоя
+- Настройте rate limiting для API
+
+## 🤝 Поддержка
+
+### Проблемы?
+1. Проверьте [документацию](./VERCEL_DEPLOY.md)
+2. Посмотрите [чеклист](./VERCEL_CHECKLIST.md)
+3. Проверьте логи: `vercel logs`
+4. Создайте Issue на GitHub
+
+### Нужна помощь с выбором платформы?
+Читайте [Сравнение платформ](./ПЛАТФОРМЫ_ДЕПЛОЯ.md)
+
+## 📝 Лицензия
+
+MIT License - свободно используйте для своих проектов
 
 ## 🙏 Благодарности
 
-- Telegram Team за MTProto API
-- Astro Team
-- shadcn/ui
-- Всем контрибьюторам
+- [Astro](https://astro.build) - за отличный фреймворк
+- [Vercel](https://vercel.com) - за простой деплой
+- [shadcn/ui](https://ui.shadcn.com) - за красивые компоненты
+- [Telegram](https://telegram.org) - за API
 
 ---
 
-**Сделано с ❤️ командой aYo**
+## 📞 Контакты
+
+- **Telegram:** @helper001
+- **Email:** support@ayomessage.com
+- **Website:** https://ayomessage.com
+
+---
+
+**Made with ❤️ for Telegram community**
+
+🚀 **Готовы начать?** → [VERCEL_БЫСТРЫЙ_СТАРТ.md](./VERCEL_БЫСТРЫЙ_СТАРТ.md)
